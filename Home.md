@@ -1,8 +1,8 @@
 Robust是美团提供的Android热更新解决方案，最大的特点是以超高补丁成功率兼容了所有安卓版本。下面简单的介绍一下Robust热更新系统的接入和使用。
-#Robust结构
+# Robust结构
 Robust热更新系统分了三大块，前期的代码插桩、补丁加载策略，以及补丁的自动化，我们开源的重点是代码插桩和补丁的自动化，对于补丁的加载策略不同的业务方有着不同的需求，因为这部分我们预留了实现接口，大家可以参看demo中的类PatchManipulateImp的注释，根据注释来实现个性化的补丁加载策略。
 关于Robust的详细介绍，可以参考这篇文章，[Android热补丁之Robust原理解析(一)](https://w4lle.github.io/2017/03/31/robust-0/)。
-#Robust的接入：
+# Robust的接入：
 这部分可以参考[Android 美团Robust热更新 使用入门](http://blog.csdn.net/snailbaby_soko/article/details/69524380),需要额外补充的一些如下：
 
 1. 上述的版本号请参考[release页面](https://github.com/Meituan-Dianping/Robust/releases)的最新版本号。
