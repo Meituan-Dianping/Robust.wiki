@@ -56,8 +56,8 @@
                 return Integer.valueOf(sampleClassPatch.multiple(((Integer) paramArrayOfObject[0]).intValue()));
             }
             return null;
-    }
-}
+       }
+   }
    ```
    首先会先调用`isSupport`方法，这个方法主要的职责是负责确定一个方法是否需要被转发，不被转发就意味着这个方法还是执行原始apk中的逻辑；如果被转发，则会调用`accessDispatch`方法，`accessDispatch`方法会对环境进行一些初始化之后（创建了一一对应的补丁类xxPatch的instance），调用补丁类中的响应方法。
    tips:为什么`isSupport`中是`66`呢？这是因为我们对每个方法进行了编号，这是方法转发的依据，只有编号匹配才可以转发，这样就避免了方法签名的匹配。
