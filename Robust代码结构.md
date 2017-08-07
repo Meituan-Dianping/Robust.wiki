@@ -1,5 +1,5 @@
 本文对[Robust](https://github.com/Meituan-Dianping/Robust)在代码层面进行分析，整体来说Robust热更新系统分为了四个模块，如下图：
-![结构图](images/Robust结构图.png)
+![结构图](https://github.com/Meituan-Dianping/Robust/blob/AddImages/images/Robust%E7%BB%93%E6%9E%84%E5%9B%BE.png)
 
 * `autopatchbase`是整个项目的一个基础库，很多公用的代码均放在这里，剩余的三个库都依赖这个库
 * `gradle-plugin`是Robust的插桩代码，会对指定的类插入字段以及在特定的方法插入代码，Robust核心思想库
@@ -8,7 +8,7 @@
 
 # 补丁的结构
 在详细介绍代码结构之前，我们先聊聊补丁文件的构成（由哪些类组成，以及每个类的功能是什么）：
-![补丁代码结构](images/补丁代码结构.png)
+![补丁代码结构](https://github.com/Meituan-Dianping/Robust/blob/AddImages/images/%E8%A1%A5%E4%B8%81%E4%BB%A3%E7%A0%81%E7%BB%93%E6%9E%84.png)
 上图中的类可以分为五种：
 
 * `PatchesInfoImpl` 这个类是补丁的描述问题，在这个类里面的内容如下：
