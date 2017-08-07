@@ -26,7 +26,7 @@
 	}
 ```
 	 
-	 这个类使用到了一个结构体`PatchedClassInfo`这个类的是混淆后的类名和补丁中转发器的映射关系，比如代码中的第一个结构体`PatchedClassInfo`的内容，就是把类`com.meituan.sample.robusttest.l`中的所有方法转发到`com.meituan.robust.patch.SampleClassPatchControl`，`xxPatchControl`类被我们称为转发器，负责把方法转发到对应的补丁方法。
+   这个类使用到了一个结构体`PatchedClassInfo`这个类的是混淆后的类名和补丁中转发器的映射关系，比如代码中的第一个结构体`PatchedClassInfo`的内容，就是把类`com.meituan.sample.robusttest.l`中的所有方法转发到`com.meituan.robust.patch.SampleClassPatchControl`，`xxPatchControl`类被我们称为转发器，负责把方法转发到对应的补丁方法。
 * `xxPatchControl` 以`PatchControl`结尾的类被我们成为转发器，这个类的主要职责就是把APK中的某些方法转到补丁中的对应方法，我们可以先看看代码：
 
    ```java
