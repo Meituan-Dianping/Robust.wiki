@@ -87,8 +87,10 @@
 
 ```
 方法`isSupport`是用来判断方法是否需要被替换，而`accessDispatch `在自动化补丁中这是对补丁方法的转发。
-* ha 
 
+# gradle-plugin
+
+负责代码插桩：给指定的类插入字段和每个方法前插入代码。其中核心类是`robust.gradle.plugin.RobustTransform`,在方法` void transform(...)`中我们提供了两种不同的插桩实现方式，分别为：JavaAssist和ASM两种实现，如果需要个性化定制，请继承`InsertcodeStrategy`实现自己插桩逻辑。
 
 
 
