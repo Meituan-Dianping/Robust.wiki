@@ -1,10 +1,10 @@
-本文对[Robust](https://github.com/Meituan-Dianping/Robust)在代码层面进行分析，针对的代码版本是0.4.7，整体来说Robust热更新系统分为了四个模块，如下图：
+本文对[Robust](https://github.com/Meituan-Dianping/Robust)在代码层面进行分析，针对的代码版本是0.4.71，整体来说Robust热更新系统分为了四个模块，如下图：
 ![结构图](https://github.com/Meituan-Dianping/Robust/blob/AddImages/images/Robust%E7%BB%93%E6%9E%84%E5%9B%BE.png)
 
-* `autopatchbase`是整个项目的一个基础库，很多公用的代码均放在这里，剩余的三个库都依赖这个库
-* `gradle-plugin`是Robust的插桩代码，会对指定的类插入字段以及在特定的方法插入代码，Robust核心思想库
+* `autopatchbase`是整个项目的一个基础库，用于存放公共的代码
+* `gradle-plugin`是Robust的插桩插件，会对指定的类插入静态字段ChangeQuickRedirect，对类的方法插入桩判定代码，是Robust的核心思想库
 * `auto-patch-plugin`这个库是整个项目最复杂的一块，需要针对不同的代码风格、ReProguard补丁代码，生成一个可用的补丁。这部分的难点重点体现在Proguard对代码进行混淆之后，补丁中的代码也需要按照之前的Proguard规则来进行重新一次Proguard，我把这个过程称为ReProguard。这部分可以参考一下之前的博客：[Android热更新方案Robust开源](https://tech.meituan.com/android_autopatch.html)
-* `patch`是补丁加载的核心，这部分控制了如何加载补丁，暴露了部分需要个性化定制的接口，大家可能需要定制化自己的补丁加载、校验等策略。
+* `patch`是补丁加载的核心，这部分控制了如何加载补丁，可以根据自己的需求定制化自己的补丁加载、校验等策略。
 
 # 补丁的结构
 在详细介绍代码结构之前，我们先聊聊补丁文件的构成（由哪些类组成，以及每个类的功能是什么）：
