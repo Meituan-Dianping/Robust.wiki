@@ -1,9 +1,9 @@
 本文集中介绍如何在实际的项目中接入Robust热更新项目，不仅仅是搞一个demo补丁加载完毕就好，本文是Robust美团上具体实现的一个概述。关于Robust接入这边我们不做多说了，不太了解如何使用的可以参考我们的[wiki首页](https://github.com/Meituan-Dianping/Robust/wiki)。接下来重点介绍一下Robust在实际项目的具体使用：
 # 何时加载补丁
-补丁的加载我们推荐越靠前越好，这样对bug的可修复范围就大大的增加，建议在Application启动的时候加载补丁，比如说放在OnCreate方法里面，这样做就可以保证补丁尽快加载，修复比较靠前的bug，请注意补丁的加载需要时间（补丁的加载是异步的），也就是说即使在Application里面最早加载补丁，也不能保证修复非常靠前的bug。  
-补丁最先加载还可能导致另一个问题，那就是对于使用multidex的项目，需要确保所有的dex都已经加载，再加载补丁，避免被补丁的类由于没有加载而导致补丁应用失败，所以需要在补丁加载之前保证所有dex都已经加载。  
+补丁的加载我们推荐越靠前越好，这样对bug的可修复范围就大大的增加，建议在Application onCreate方法或更早的时机加载补丁。  
+对于使用multidex的项目，需要确保所有的dex都已经加载，再加载补丁，避免被补丁的类由于没有加载而导致补丁应用失败，所以需要在补丁加载之前保证所有dex都已经加载。  
 # 补丁拉取校验策略
-这部分需要继承并实现```PatchManipulate```，这个类里面有三个方法，在我们的样例代码中有比较详细的注释，在```PatchManipulate```这个类里面需要联网拉取补丁列表（```List<Patch> fetchPatchList(Context context)```）、下载补丁（```boolean ensurePatchExist(Patch patch)```）以及校验补丁（```boolean verifyPatch(Context context, Patch patch)```），拉取补丁列表之后需要把补丁相关的信息初始化，并把补丁列表的数据加密保留在某处，初始化补丁相关信息的时候，请留意类```Patch```的一些属性，比较重要的有四个，
+继承并实现```PatchManipulate```，这个类里面有三个方法，在我们的样例代码中有比较详细的注释，在```PatchManipulate```这个类里面需要联网拉取补丁列表（```List<Patch> fetchPatchList(Context context)```）、下载补丁（```boolean ensurePatchExist(Patch patch)```）以及校验补丁（```boolean verifyPatch(Context context, Patch patch)```），拉取补丁列表之后需要把补丁相关的信息初始化，并把补丁列表的数据加密保留在某处，初始化补丁相关信息的时候，请留意类```Patch```的一些属性，比较重要的有四个，
 
 ```java
 	/**
