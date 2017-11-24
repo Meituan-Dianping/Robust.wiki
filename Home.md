@@ -1,5 +1,5 @@
 Robust是美团点评提供的Android热更新解决方案。
-* 显著特点
+### Robust特性
 1. 无需更改，完美兼容Android 2.x-8.x，完全使用Public Api
 2. 补丁成功率高达99.9%
 
