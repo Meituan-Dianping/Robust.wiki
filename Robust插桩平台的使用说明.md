@@ -1,30 +1,5 @@
-Robust从0.4.0开始提供了一个基础的插桩平台，任何业务方如果想借助Robust的埋点（在基本所有的方法体体插入静态代理的代码），均可以通过实现Robust提供的相关接口，来完成自己独特的功能，比如说在每个方法的方法体前打印log等操作，具体使用如下：  
+Robust提供了一个基础的插桩平台，任何业务方如果想借助Robust的埋点（在基本所有的方法体体插入静态代理的代码），均可以通过实现Robust提供的相关接口，来完成自己独特的功能，比如在每个方法的方法体前打印log等操作，具体使用如下：  
 
-# 必备知识
-Robust热更新系统会对Apk中所有方法（除了一些特殊方法外）都插入代码，类似于如下的效果:
-原始方法体：
-
-```java
-	public long getIndex() {
-	        return 100;
-	    }
-```
-经过Robust插桩之后的方法体：
-
-```java
-public static ChangeQuickRedirect changeQuickRedirect;
-    public long getIndex() {
-         
-            //PatchProxy中封装了获取当前className和methodName的逻辑，并在其内部最终调用了changeQuickRedirect的对应函数
-            if(PatchProxy.isSupport(new Object[0], this, changeQuickRedirect, false)) {
-                return ((Long)PatchProxy.accessDispatch(new Object[0], this, changeQuickRedirect, false)).longValue();
-            }
-         
-        return 100L;
-    }
-```
-
-在每个方法体最靠前的位置插入了一段静态代理，可以做到改变方法的逻辑。如果你们恰好也要类似的需求，就可以借助于Robust的插桩平台来做自己的事情。
 # 实现的接口：
 
 ```java
@@ -69,12 +44,7 @@ public interface RobustExtension  {
 ```
 例如我们实现一个在每个方法前打印log的功能：
 
-```java
-
-/**
- * Created by zhangmeng on 2017/5/9.
- */
- 
+```java 
 public class LogExtension implements RobustExtension {
     @Override
     public String describeSelfFunction() {
@@ -93,8 +63,6 @@ public class LogExtension implements RobustExtension {
  
     @Override
     public boolean isSupport(RobustArguments robustArguments) {
-        //因为我们只是在方法体前插入了一行log，没有必要替换原方法的逻辑，所以这个函数的返回值是false,
-        //如果这个函数的返回值是true,那么原方法体的方法逻辑不在被执行，会执行accessDispatch方法逻辑。
         Log.d("LogExtension","arrived here class name is ");
         return false;
     }
@@ -106,9 +74,8 @@ public class LogExtension implements RobustExtension {
 //在合适的位置注册到robust平台
 PatchProxy.register(new LogExtension());
  
-到此为止，你已经完成了对Robust平台插桩代码的接入，其中的重点在于LogExtension的实现。有问题欢迎反馈zhangmeng11#meituan.com
- 
+到此为止，你已经完成了对Robust平台插桩代码的接入，其中的重点在于LogExtension的实现。有问题欢迎反馈hedingxu#meituan.com
  
 关于注册多个接口执行先后顺序的问题：
-1、Robust热更新系统优先执行，也就是说只要打了补丁，优先保证补丁最先执行，其余注册的Extension将被忽略,并通知所有注册的监听者：patch execute ,other extension will be ignore   
-2、如果没有补丁，那就按照注册的先后顺序，FIFO来执行Extension，但是事件只会被消费一次，如果有Extension A的isSupport返回的是ture，那么后续的Extension就不会被执行，只会通知其他Extension，A执行了。
+1、Robust热更新系统优先执行，也就是说只要打了补丁，优先保证补丁最先执行，其余注册的Extension将被忽略
+2、如果没有补丁，那就按照注册的先后顺序，FIFO来执行Extension，但是事件只会被消费一次
